@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Heitor — Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #07080f;
+      --surface: #0e1020;
+      --surface2: #151828;
+      --border: rgba(100,130,255,0.1);
+      --accent: #4f6ef7;
+      --accent2: #a259ff;
+      --text: #dce4ff;
+      --muted: #6b7aaa;
+      --tag-bg: rgba(79,110,247,0.12);
+      --tag-border: rgba(79,110,247,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── GRID NOISE BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79,110,247,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,110,247,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── GLOW ORBS ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 500px; height: 500px; background: rgba(79,110,247,0.15); top: -100px; right: -100px; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(162,89,255,0.12); bottom: 20%; left: -100px; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.2rem 0;
+      backdrop-filter: blur(20px);
+      background: rgba(10,10,15,0.7);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 4rem;
+    }
+    .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; }
+    .hero-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent2);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .hero-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent2); }
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name em { font-style: normal; color: var(--accent); }
+    .hero-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .hero-role span { color: var(--accent2); }
+    .hero-bio { color: var(--muted); font-size: 1rem; max-width: 480px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-bio strong { color: var(--text); font-weight: 500; }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #3a58e0; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+    }
+
+    .hero-avatar {
+      width: 200px; height: 350px;
+      border-radius: 20px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hero-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    /* ── SECTION ── */
+    section { padding: 5rem 0; }
+    .section-header { margin-bottom: 3rem; }
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .divider { width: 100%; height: 1px; background: var(--border); }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all 0.2s;
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .skill-info { flex: 1; min-width: 0; }
+    .skill-name { font-weight: 500; font-size: 0.9rem; }
+    .skill-level { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .skill-bar { height: 3px; background: var(--surface2); border-radius: 2px; margin-top: 6px; }
+    .skill-fill { height: 100%; border-radius: 2px; background: var(--accent); }
+
+    .skill-cat { margin-bottom: 2rem; }
+    .skill-cat-title { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+
+    /* ── EXPERIENCE ── */
+    .exp-list { display: flex; flex-direction: column; gap: 0; }
+    .exp-card { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; }
+    .exp-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 20px; }
+    .exp-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(79,110,247,0.5);
+    }
+    .exp-dot-purple { background: var(--accent2); box-shadow: 0 0 10px rgba(162,89,255,0.5); }
+    .exp-line { flex: 1; width: 1px; background: var(--border); margin-top: 6px; }
+    .exp-right { flex: 1; padding-top: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+    .exp-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
+    .exp-company { font-size: 0.8rem; color: var(--accent); font-family: 'DM Mono', monospace; }
+    .exp-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+    .exp-badge {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      padding: 0.2rem 0.6rem; border-radius: 4px; flex-shrink: 0;
+    }
+    .exp-badge-blue { background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.3); color: var(--accent); }
+    .exp-badge-purple { background: rgba(162,89,255,0.12); border: 1px solid rgba(162,89,255,0.3); color: var(--accent2); }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: rgba(79,110,247,0.4); transform: translateY(-3px); }
+    .project-card:hover::before { opacity: 1; }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+    .project-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; }
+    .project-arrow { color: var(--muted); font-size: 1.2rem; transition: color 0.2s; }
+    .project-card:hover .project-arrow { color: var(--accent); }
+    .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.25rem; font-weight: 300; }
+    .project-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--accent);
+    }
+    .tag-green { background: rgba(162,89,255,0.1); border-color: rgba(162,89,255,0.3); color: var(--accent2); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex; align-items: center; gap: 1rem;
+      transition: all 0.2s;
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .contact-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      background: var(--surface2);
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 2px; }
+    .contact-value { font-size: 0.9rem; font-weight: 500; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-family: 'DM Mono', monospace;
+      position: relative; z-index: 1;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── ANIMATE ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-label { animation: fadeUp 0.6s ease 0.1s both; }
+    .hero-name   { animation: fadeUp 0.6s ease 0.2s both; }
+    .hero-role   { animation: fadeUp 0.6s ease 0.3s both; }
+    .hero-bio    { animation: fadeUp 0.6s ease 0.4s both; }
+    .hero-ctas   { animation: fadeUp 0.6s ease 0.5s both; }
+    .hero-avatar { animation: fadeUp 0.6s ease 0.3s both; }
+
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-avatar { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-logo">dev<span>heitor</span></div>
+    <ul class="nav-links">
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#experiencia">experiência</a></li>
+      <li><a href="#habilidades">habilidades</a></li>
+      <li><a href="#projetos">projetos</a></li>
+      <li><a href="#contato">contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="sobre">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-label">IFRN · Campus Pau dos Ferros</p>
+        <h1 class="hero-name">Pedro<br/><em>Heitor</em></h1>
+        <p class="hero-role">Back-end Dev <span>_</span> Informática</p>
+        <p class="hero-bio">
+          18 anos, aluno de <strong>Informática no IFRN Pau dos Ferros</strong>.<br/>
+          Programador de Sistemas na <strong>B&amp;Q</strong> e bolsista do
+          <strong>NADIC IFRN</strong> na área de DevOps.<br/>
+          Apaixonado por Back-End, APIs RESTful e infraestrutura.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
+          <a href="https://github.com/PedroHeitor12567" target="_blank" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="hero-avatar"><img src="img/img.png" alt="eu"></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-num">// 00</p>
+      <h2 class="section-title">Experiência</h2>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-card">
+        <div class="exp-left">
+          <div class="exp-dot"></div>
+          <div class="exp-line"></div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Programador de Sistemas</div>
+              <div class="exp-company">B&amp;Q</div>
+            </div>
+            <span class="exp-badge exp-badge-blue">trabalho</span>
+          </div>
+          <p class="exp-desc">Desenvolvimento e manutenção de sistemas internos. Atuação no back-end com foco em qualidade, organização e boas práticas de código.</p>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-left">
+          <div class="exp-dot exp-dot-purple"></div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Bolsista — DevOps</div>
+              <div class="exp-company">NADIC · IFRN</div>
+            </div>
+            <span class="exp-badge exp-badge-purple">bolsa</span>
+          </div>
+          <p class="exp-desc">Bolsista de pesquisa e extensão no Núcleo de Aplicações e Desenvolvimento de Inteligência Computacional do IFRN. Atuação na área de DevOps: CI/CD, automação de infraestrutura e deploy de aplicações.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HABILIDADES -->
+<section id="habilidades">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-num">// 02</p>
+      <h2 class="section-title">Habilidades</h2>
+    </div>
+
+    <div class="skill-cat">
+      <p class="skill-cat-title">Linguagens</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">🐍</div>
+          <div class="skill-info">
+            <div class="skill-name">Python</div>
+            <div class="skill-level">intermediário</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(162,89,255,0.1)">☕</div>
+          <div class="skill-info">
+            <div class="skill-name">Java</div>
+            <div class="skill-level">intermediário</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">JS</div>
+          <div class="skill-info">
+            <div class="skill-name">JavaScript</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <p class="skill-cat-title">Frameworks & Ferramentas</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">🍃</div>
+          <div class="skill-info">
+            <div class="skill-name">Spring Boot</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--accent2)"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(162,89,255,0.1)">🐘</div>
+          <div class="skill-info">
+            <div class="skill-name">PostgreSQL</div>
+            <div class="skill-level">intermediário</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:55%;background:var(--accent2)"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">⎇</div>
+          <div class="skill-info">
+            <div class="skill-name">Git</div>
+            <div class="skill-level">intermediário</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:65%;background:var(--accent2)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-cat">
+      <p class="skill-cat-title">DevOps</p>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">🐳</div>
+          <div class="skill-info">
+            <div class="skill-name">Docker</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:35%"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(162,89,255,0.1)">⚙</div>
+          <div class="skill-info">
+            <div class="skill-name">CI/CD</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:30%"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">☁</div>
+          <div class="skill-info">
+            <div class="skill-name">Linux / Infra</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-num">// 03</p>
+      <h2 class="section-title">Projetos</h2>
+    </div>
+    <div class="projects-grid">
+
+      <a href="https://github.com/PedroHeitor12567/delivery-backend" target="_blank" class="project-card">
+        <div class="project-header">
+          <span class="project-name">delivery-backend</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <p class="project-desc">API RESTful de delivery construída com Java e Spring Boot. Gerenciamento de pedidos e backend completo.</p>
+        <div class="project-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag tag-green">API REST</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/PedroHeitor12567/MINI_ACERVO" target="_blank" class="project-card">
+        <div class="project-header">
+          <span class="project-name">MINI_ACERVO</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <p class="project-desc">Sistema de acervo / livraria online desenvolvido em Python. Gerenciamento e organização de itens.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag tag-green">Livraria</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/PedroHeitor12567/Gerenciamento-de-voos" target="_blank" class="project-card">
+        <div class="project-header">
+          <span class="project-name">Gerenciamento de Voos</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <p class="project-desc">Sistema de gerenciamento de voos em Python. Controle de passageiros, rotas e reservas.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag tag-green">Sistema</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/SIXBRO-CORPORATION/intercurso-ifrn-backend" target="_blank" class="project-card">
+        <div class="project-header">
+          <span class="project-name">Intercurso IFRN</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <p class="project-desc">Projeto colaborativo (SIXBRO CORPORATION) para gerenciar e compartilhar dados do Intercurso no IFRN.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag tag-green">Colaborativo</span>
+          <span class="tag">IFRN</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-num">// 04</p>
+      <h2 class="section-title">Contato</h2>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:pedroheitorrdac@gmail.com" class="contact-card">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">email</div>
+          <div class="contact-value">pedroheitorrdac@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://github.com/PedroHeitor12567" target="_blank" class="contact-card">
+        <div class="contact-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <div>
+          <div class="contact-label">github</div>
+          <div class="contact-value">PedroHeitor12567</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/pedro-heitor/" target="_blank" class="contact-card">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">linkedin</div>
+          <div class="contact-value">Pedro Heitor</div>
+        </div>
+      </a>
+      <div class="contact-card" style="cursor:default">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">localização</div>
+          <div class="contact-value">Riacho da Cruz — RN, Brasil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>feito por Pedro Heitor · devheitor · 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
