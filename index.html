@@ -34,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* ── GRID NOISE BACKGROUND ── */
     body::before {
       content: '';
       position: fixed;
@@ -47,7 +46,6 @@
       z-index: 0;
     }
 
-    /* ── GLOW ORBS ── */
     .orb {
       position: fixed;
       border-radius: 50%;
@@ -58,10 +56,8 @@
     .orb-1 { width: 500px; height: 500px; background: rgba(79,110,247,0.15); top: -100px; right: -100px; }
     .orb-2 { width: 400px; height: 400px; background: rgba(162,89,255,0.12); bottom: 20%; left: -100px; }
 
-    /* ── LAYOUT ── */
     .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
 
-    /* ── NAV ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -78,7 +74,6 @@
     .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
     .nav-links a:hover { color: var(--text); }
 
-    /* ── HERO ── */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -161,7 +156,6 @@
       opacity: 0.4;
     }
 
-    /* ── SECTION ── */
     section { padding: 5rem 0; }
     .section-header { margin-bottom: 3rem; }
     .section-num {
@@ -179,7 +173,6 @@
     }
     .divider { width: 100%; height: 1px; background: var(--border); }
 
-    /* ── SKILLS ── */
     .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
     .skill-card {
       background: var(--surface);
@@ -206,7 +199,6 @@
     .skill-cat { margin-bottom: 2rem; }
     .skill-cat-title { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
 
-    /* ── EXPERIENCE ── */
     .exp-list { display: flex; flex-direction: column; gap: 0; }
     .exp-card { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; }
     .exp-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 20px; }
@@ -229,7 +221,6 @@
     .exp-badge-blue { background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.3); color: var(--accent); }
     .exp-badge-purple { background: rgba(162,89,255,0.12); border: 1px solid rgba(162,89,255,0.3); color: var(--accent2); }
 
-    /* ── PROJECTS ── */
     .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
     .project-card {
       background: var(--surface);
@@ -270,8 +261,56 @@
       color: var(--accent);
     }
     .tag-green { background: rgba(162,89,255,0.1); border-color: rgba(162,89,255,0.3); color: var(--accent2); }
+    .tag-deploy { background: rgba(34,197,94,0.1); border-color: rgba(34,197,94,0.3); color: #4ade80; }
 
-    /* ── CONTACT ── */
+    .project-group { margin-bottom: 2rem; }
+    .project-group-title { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+    .project-featured {
+      background: var(--surface);
+      border: 1px solid rgba(79,110,247,0.25);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .project-featured-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-featured-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+    .project-featured-links { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .project-link-blue { background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.3); color: var(--accent); }
+    .project-link-blue:hover { background: rgba(79,110,247,0.22); }
+    .project-link-purple { background: rgba(162,89,255,0.12); border: 1px solid rgba(162,89,255,0.3); color: var(--accent2); }
+    .project-link-purple:hover { background: rgba(162,89,255,0.22); }
+    .project-link-green { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #4ade80; }
+    .project-link-green:hover { background: rgba(34,197,94,0.2); }
+
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .contact-card {
       background: var(--surface);
@@ -295,7 +334,6 @@
     .contact-label { font-size: 0.75rem; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 2px; }
     .contact-value { font-size: 0.9rem; font-weight: 500; }
 
-    /* ── FOOTER ── */
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 0;
@@ -307,7 +345,6 @@
     }
     footer span { color: var(--accent); }
 
-    /* ── ANIMATE ── */
     @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .hero-label { animation: fadeUp 0.6s ease 0.1s both; }
     .hero-name   { animation: fadeUp 0.6s ease 0.2s both; }
@@ -330,7 +367,6 @@
 <div class="orb orb-1"></div>
 <div class="orb orb-2"></div>
 
-<!-- NAV -->
 <nav>
   <div class="container">
     <div class="nav-logo">dev<span>heitor</span></div>
@@ -344,7 +380,6 @@
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="sobre">
   <div class="container">
     <div class="hero-inner">
@@ -356,7 +391,7 @@
           18 anos, aluno de <strong>Informática no IFRN Pau dos Ferros</strong>.<br/>
           Programador de Sistemas na <strong>B&amp;Q</strong> e bolsista do
           <strong>NADIC IFRN</strong> na área de DevOps.<br/>
-          Apaixonado por Back-End, APIs RESTful e infraestrutura.
+          Apaixonado por Back-End, APIs RESTful, banco de dados e <strong>deploy de aplicações</strong> full-stack.
         </p>
         <div class="hero-ctas">
           <a href="#projetos" class="btn btn-primary">Ver projetos →</a>
@@ -373,7 +408,6 @@
 
 <div class="divider"></div>
 
-<!-- EXPERIÊNCIA -->
 <section id="experiencia">
   <div class="container">
     <div class="section-header">
@@ -421,7 +455,6 @@
 
 <div class="divider"></div>
 
-<!-- HABILIDADES -->
 <section id="habilidades">
   <div class="container">
     <div class="section-header">
@@ -456,6 +489,14 @@
             <div class="skill-bar"><div class="skill-fill" style="width:40%"></div></div>
           </div>
         </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(162,89,255,0.1)">TS</div>
+          <div class="skill-info">
+            <div class="skill-name">TypeScript</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:35%"></div></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -468,6 +509,14 @@
             <div class="skill-name">Spring Boot</div>
             <div class="skill-level">aprendendo</div>
             <div class="skill-bar"><div class="skill-fill" style="width:40%;background:var(--accent2)"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">⚛</div>
+          <div class="skill-info">
+            <div class="skill-name">React</div>
+            <div class="skill-level">aprendendo</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:35%;background:var(--accent2)"></div></div>
           </div>
         </div>
         <div class="skill-card">
@@ -490,7 +539,7 @@
     </div>
 
     <div class="skill-cat">
-      <p class="skill-cat-title">DevOps</p>
+      <p class="skill-cat-title">DevOps & Deploy</p>
       <div class="skills-grid">
         <div class="skill-card">
           <div class="skill-icon" style="background:rgba(79,110,247,0.1)">🐳</div>
@@ -509,6 +558,14 @@
           </div>
         </div>
         <div class="skill-card">
+          <div class="skill-icon" style="background:rgba(79,110,247,0.1)">▲</div>
+          <div class="skill-info">
+            <div class="skill-name">Vercel</div>
+            <div class="skill-level">deploy · frontend</div>
+            <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+          </div>
+        </div>
+        <div class="skill-card">
           <div class="skill-icon" style="background:rgba(79,110,247,0.1)">☁</div>
           <div class="skill-info">
             <div class="skill-name">Linux / Infra</div>
@@ -523,72 +580,96 @@
 
 <div class="divider"></div>
 
-<!-- PROJETOS -->
 <section id="projetos">
   <div class="container">
     <div class="section-header">
       <p class="section-num">// 03</p>
       <h2 class="section-title">Projetos</h2>
     </div>
-    <div class="projects-grid">
 
-      <a href="https://github.com/PedroHeitor12567/delivery-backend" target="_blank" class="project-card">
+    <div class="project-group">
+      <p class="project-group-title">✦ Destaque — Full Stack com Deploy</p>
+      <div class="project-featured">
         <div class="project-header">
-          <span class="project-name">delivery-backend</span>
-          <span class="project-arrow">↗</span>
+          <span class="project-featured-title">Sistema de Impressões — Grêmio IFRN</span>
         </div>
-        <p class="project-desc">API RESTful de delivery construída com Java e Spring Boot. Gerenciamento de pedidos e backend completo.</p>
-        <div class="project-tags">
-          <span class="tag">Java</span>
-          <span class="tag">Spring Boot</span>
-          <span class="tag tag-green">API REST</span>
+        <p class="project-featured-desc">Sistema completo para gerenciamento de impressões do Grêmio Estudantil do IFRN. Desenvolvido com backend em Python e frontend em React + TypeScript, com deploy do frontend no Vercel.</p>
+        <div class="project-featured-links">
+          <a href="https://github.com/PedroHeitor12567/gremio-ifrn-backend" target="_blank" class="project-link project-link-blue">↗ backend</a>
+          <a href="https://github.com/PedroHeitor12567/gremio-ifrn-frontend" target="_blank" class="project-link project-link-purple">↗ frontend</a>
+          <a href="https://gremio-ifrn-frontend.vercel.app" target="_blank" class="project-link project-link-green">⬡ deploy · vercel</a>
         </div>
-      </a>
-
-      <a href="https://github.com/PedroHeitor12567/MINI_ACERVO" target="_blank" class="project-card">
-        <div class="project-header">
-          <span class="project-name">MINI_ACERVO</span>
-          <span class="project-arrow">↗</span>
-        </div>
-        <p class="project-desc">Sistema de acervo / livraria online desenvolvido em Python. Gerenciamento e organização de itens.</p>
         <div class="project-tags">
           <span class="tag">Python</span>
-          <span class="tag tag-green">Livraria</span>
+          <span class="tag">React</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag tag-green">Full Stack</span>
+          <span class="tag tag-deploy">Deploy</span>
         </div>
-      </a>
+      </div>
+    </div>
 
-      <a href="https://github.com/PedroHeitor12567/Gerenciamento-de-voos" target="_blank" class="project-card">
-        <div class="project-header">
-          <span class="project-name">Gerenciamento de Voos</span>
-          <span class="project-arrow">↗</span>
-        </div>
-        <p class="project-desc">Sistema de gerenciamento de voos em Python. Controle de passageiros, rotas e reservas.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag tag-green">Sistema</span>
-        </div>
-      </a>
+    <div class="project-group">
+      <p class="project-group-title">// outros projetos</p>
+      <div class="projects-grid">
 
-      <a href="https://github.com/SIXBRO-CORPORATION/intercurso-ifrn-backend" target="_blank" class="project-card">
-        <div class="project-header">
-          <span class="project-name">Intercurso IFRN</span>
-          <span class="project-arrow">↗</span>
-        </div>
-        <p class="project-desc">Projeto colaborativo (SIXBRO CORPORATION) para gerenciar e compartilhar dados do Intercurso no IFRN.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag tag-green">Colaborativo</span>
-          <span class="tag">IFRN</span>
-        </div>
-      </a>
+        <a href="https://github.com/PedroHeitor12567/delivery-backend" target="_blank" class="project-card">
+          <div class="project-header">
+            <span class="project-name">delivery-backend</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">API RESTful de delivery construída com Java e Spring Boot. Gerenciamento de pedidos e backend completo.</p>
+          <div class="project-tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag tag-green">API REST</span>
+          </div>
+        </a>
 
+        <a href="https://github.com/PedroHeitor12567/MINI_ACERVO" target="_blank" class="project-card">
+          <div class="project-header">
+            <span class="project-name">MINI_ACERVO</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">Sistema de acervo / livraria online desenvolvido em Python. Gerenciamento e organização de itens.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag tag-green">Livraria</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/PedroHeitor12567/Gerenciamento-de-voos" target="_blank" class="project-card">
+          <div class="project-header">
+            <span class="project-name">Gerenciamento de Voos</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">Sistema de gerenciamento de voos em Python. Controle de passageiros, rotas e reservas.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag tag-green">Sistema</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/SIXBRO-CORPORATION/intercurso-ifrn-backend" target="_blank" class="project-card">
+          <div class="project-header">
+            <span class="project-name">Intercurso IFRN</span>
+            <span class="project-arrow">↗</span>
+          </div>
+          <p class="project-desc">Projeto colaborativo (SIXBRO CORPORATION) para gerenciar e compartilhar dados do Intercurso no IFRN.</p>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag tag-green">Colaborativo</span>
+            <span class="tag">IFRN</span>
+          </div>
+        </a>
+
+      </div>
     </div>
   </div>
 </section>
 
 <div class="divider"></div>
 
-<!-- CONTATO -->
 <section id="contato">
   <div class="container">
     <div class="section-header">
